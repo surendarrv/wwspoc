@@ -1,206 +1,217 @@
-# API Tester Application
+# WWSPOC - API Testing Application
 
-A Python-based application that reads JSON requests from Excel files and tests API endpoints with configurable settings, authentication, and response summarization.
+A comprehensive Python-based API testing application designed for BetaNXT API endpoints with certificate authentication, Excel integration, and detailed response analysis.
 
-## Features
+## 🚀 **Features**
 
-- **Excel Integration**: Reads test requests from Excel files
-- **Configurable API Settings**: JSON configuration for endpoints, authentication, and settings
-- **Multiple Authentication Types**: Support for certificate-based and API key authentication
-- **Rate Limiting**: Configurable intervals between API calls (default: 2 seconds)
-- **Response Summarization**: Detailed table with status codes, response times, and success rates
-- **Error Handling**: Comprehensive error handling for timeouts, connection errors, and invalid requests
-- **Results Export**: Save detailed results to JSON file
+- **📊 Excel Integration**: Reads test requests from Excel files (`Sample JSON Upload.xlsx`)
+- **🔐 Certificate Authentication**: Full support for PFX/PEM certificate-based authentication
+- **⚡ Rate Limiting**: Configurable intervals between API calls (default: 2 seconds)
+- **📈 Response Analysis**: Detailed tables with status codes, response times, and success rates
+- **🛡️ Error Handling**: Comprehensive error handling for SSL, connection, and HTTP errors
+- **📋 Results Export**: Detailed JSON results with timestamps and response data
+- **🔧 Configurable**: JSON-based configuration for API endpoints, headers, and settings
 
-## Installation
+## 📁 **Repository Structure**
 
-1. Install required dependencies:
+```
+wwspoc/
+├── api_tester_enhanced.py          # Main API testing application
+├── config.json                     # API configuration
+├── read_excel_direct.py           # Excel file reader utility
+├── requirements.txt               # Python dependencies
+├── README.md                      # This documentation
+├── .gitignore                     # Git ignore rules
+├── Sample JSON Upload.xlsx        # Test data Excel file
+├── sample_data_from_excel.csv    # Converted CSV test data
+├── test_results.json             # Generated test results
+├── certificate_proper.pem         # Client certificate
+├── private_key_no_password.pem    # Private key
+└── api-client-internaluse.betasys.com.pfx  # Original PFX certificate
+```
+
+## 🛠️ **Installation**
+
+1. **Clone the repository**:
+```bash
+git clone https://github.com/YOUR_USERNAME/wwspoc.git
+cd wwspoc
+```
+
+2. **Install dependencies**:
 ```bash
 pip install -r requirements.txt
 ```
 
-2. Create a sample Excel file (optional):
-```bash
-python create_sample_excel.py
-```
+3. **Configure your API settings** in `config.json`
 
-## Configuration
+## ⚙️ **Configuration**
 
-Edit `config.json` to configure your API settings:
+The application uses `config.json` for configuration:
 
 ```json
 {
     "api_config": {
-        "base_url": "https://api.example.com",
-        "endpoint": "/v1/test",
+        "base_url": "https://apigateway.betasys.com",
+        "endpoint": "/v1/ExecutedTrades/CreateExecutedTrade",
         "method": "POST",
         "timeout": 30,
         "headers": {
             "Content-Type": "application/json",
-            "Accept": "application/json"
+            "Accept": "application/json",
+            "Firmid": "0002",
+            "Consumerid": "internaluse"
         }
     },
     "authentication": {
         "type": "certificate",
-        "cert_file": "path/to/certificate.pem",
-        "key_file": "path/to/private_key.pem",
-        "consumer_id": "your_consumer_id_here",
-        "api_key": "your_api_key_here"
+        "cert_file": "certificate_proper.pem",
+        "key_file": "private_key_no_password.pem",
+        "consumer_id": "internaluse",
+        "password_cert": ""
     },
     "settings": {
         "request_interval": 2,
         "max_retries": 3,
-        "verify_ssl": true,
+        "verify_ssl": false,
         "output_format": "table"
-    },
-    "excel_config": {
-        "request_column": "json_request",
-        "test_name_column": "test_name",
-        "expected_status_column": "expected_status"
     }
 }
 ```
 
-### Authentication Types
+## 🚀 **Usage**
 
-1. **Certificate Authentication**:
-   - Set `"type": "certificate"`
-   - Provide `cert_file` and `key_file` paths
-
-2. **API Key Authentication**:
-   - Set `"type": "api_key"`
-   - Provide `api_key` value
-
-3. **No Authentication**:
-   - Set `"type": "none"` or omit the authentication section
-
-## Excel File Format
-
-Your Excel file should contain the following columns:
-
-| Column | Description | Required |
-|--------|-------------|----------|
-| `test_name` | Name/description of the test | Yes |
-| `json_request` | JSON request payload | Yes |
-| `expected_status` | Expected HTTP status code | No |
-| `description` | Additional test description | No |
-
-### Sample Excel Data
-
-| test_name | json_request | expected_status | description |
-|-----------|--------------|-----------------|-------------|
-| Test 1 - Valid Request | `{"user_id": "12345", "action": "get_profile"}` | 200 | Valid user profile request |
-| Test 2 - Invalid User | `{"user_id": "invalid_user", "action": "get_profile"}` | 404 | Invalid user ID request |
-
-## Usage
-
-### Basic Usage
+### **Test API with Excel Data**
 ```bash
-python api_tester.py
+python api_tester_enhanced.py sample_data_from_excel.csv
 ```
-This will use the default `test_requests.xlsx` file.
 
-### Custom Excel File
+### **Read Excel and Create CSV**
 ```bash
-python api_tester.py your_test_file.xlsx
+python read_excel_direct.py
 ```
 
-### Create Sample Data
+### **Test with Custom Data**
 ```bash
-python create_sample_excel.py
+python api_tester_enhanced.py your_test_file.csv
 ```
 
-## Output
+## 📊 **Excel File Format**
 
-The application provides:
+Your Excel file should contain a `JSON` column with test requests:
 
-1. **Real-time Progress**: Shows test execution progress with status codes and response times
-2. **Summary Table**: Detailed table with all test results
-3. **Statistics**: Success rate, average response time, and test counts
-4. **JSON Export**: Detailed results saved to `test_results.json`
+| JSON |
+|------|
+| `{"requestHeader": {...}, "createExecutedTradeRequest": {...}}` |
+| `{"requestHeader": {...}, "createExecutedTradeRequest": {...}}` |
 
-### Sample Output
+## 📈 **Output Example**
 
 ```
-API Tester Application
-==============================
+Enhanced API Tester with Certificate Authentication
+=======================================================
 Configuration loaded successfully from config.json
-Excel file loaded successfully: 4 rows found
-Starting API tests...
-==================================================
-Running test 1/4: Test 1 - Valid Request
+Starting API tests with certificate authentication...
+============================================================
+CSV file loaded successfully: 3 rows found
+Running test 1/3: Test 1
+Using certificate authentication:
+  Certificate: certificate_proper.pem
+  Private Key: private_key_no_password.pem
+  Password: None
   ✓ Status: 200 | Time: 245.67ms
   Waiting 2 seconds before next request...
-Running test 2/4: Test 2 - Invalid User
-  ✗ Status: 404 | Time: 198.23ms
-  Waiting 2 seconds before next request...
 
-================================================================================
+====================================================================================================
 TEST RESULTS SUMMARY
-================================================================================
-| Test Name              | Status Code | Response Time (ms) | Success | Timestamp           | Expected Status | Status Match |
-|------------------------|-------------|-------------------|---------|---------------------|-----------------|--------------|
-| Test 1 - Valid Request | 200         | 245.67            | Yes     | 2024-01-01 10:30:15 | 200             | Yes          |
-| Test 2 - Invalid User  | 404         | 198.23            | No      | 2024-01-01 10:30:17 | 404             | Yes          |
+====================================================================================================
+| Test Name | Status Code | Response Time (ms) | Success | Timestamp           |
+|-----------|-------------|-------------------|---------|---------------------|
+| Test 1    | 200         | 245.67            | Yes     | 2024-01-01 10:30:15 |
 
 SUMMARY STATISTICS:
 ------------------------------
-Total Tests: 4
+Total Tests: 3
 Successful: 2
-Failed: 2
-Success Rate: 50.0%
-Average Response Time: 221.95ms
+Failed: 1
+Success Rate: 66.7%
+Average Response Time: 198.45ms
 ```
 
-## Error Handling
+## 🔐 **Certificate Authentication**
 
-The application handles various error scenarios:
+The application supports certificate-based authentication:
 
-- **Invalid JSON**: Malformed JSON in request data
-- **Connection Errors**: Network connectivity issues
-- **Timeouts**: Requests exceeding the configured timeout
-- **SSL Errors**: Certificate validation issues
-- **HTTP Errors**: 4xx and 5xx status codes
+1. **PFX to PEM Conversion**: Automatically converts PFX certificates to PEM format
+2. **Password Protection**: Supports password-protected private keys
+3. **SSL Context**: Properly configured SSL context for certificate authentication
+4. **Multiple Formats**: Supports both password-protected and password-free private keys
 
-## File Structure
+## 🛡️ **Error Handling**
 
+- **SSL Errors**: `SSLV3_ALERT_BAD_CERTIFICATE` - Certificate authorization issues
+- **Connection Errors**: Network connectivity problems
+- **Timeout Errors**: Request timeout handling
+- **HTTP Errors**: 4xx and 5xx status code handling
+- **JSON Errors**: Invalid JSON request format handling
+
+## 🔧 **Troubleshooting**
+
+### **Common Issues**
+
+1. **Certificate Authorization Error**:
+   - Error: `SSLV3_ALERT_BAD_CERTIFICATE`
+   - Solution: Contact API provider to authorize your certificate
+
+2. **Connection Errors**:
+   - Check network connectivity
+   - Verify API endpoint availability
+   - Check firewall settings
+
+3. **Excel File Issues**:
+   - Ensure Excel file has a `JSON` column
+   - Verify JSON format is valid
+   - Check file permissions
+
+### **Debug Mode**
+
+Enable detailed logging by modifying the configuration:
+```json
+{
+    "settings": {
+        "verify_ssl": false,
+        "debug": true
+    }
+}
 ```
-├── api_tester.py          # Main application
-├── config.json           # Configuration file
-├── requirements.txt      # Python dependencies
-├── create_sample_excel.py # Sample data generator
-├── test_requests.xlsx    # Sample Excel file (generated)
-├── test_results.json     # Results export (generated)
-└── README.md             # This file
-```
 
-## Customization
+## 📋 **API Endpoint Details**
 
-### Adding New Authentication Methods
+- **Base URL**: `https://apigateway.betasys.com`
+- **Endpoint**: `/v1/ExecutedTrades/CreateExecutedTrade`
+- **Method**: POST
+- **Authentication**: Client Certificate Required
+- **Content-Type**: application/json
 
-Extend the `setup_authentication()` method in `APITester` class to support additional authentication types.
+## 🎯 **Use Cases**
 
-### Custom Response Processing
+1. **API Testing**: Automated testing of BetaNXT API endpoints
+2. **Trade Execution**: Testing trade execution requests
+3. **Performance Monitoring**: Response time analysis
+4. **Error Analysis**: Comprehensive error reporting
+5. **Regression Testing**: Automated test suite execution
 
-Modify the `make_api_request()` method to add custom response processing logic.
+## 📞 **Support**
 
-### Additional Output Formats
+For issues related to:
+- **Certificate Authorization**: Contact BetaNXT Support
+- **API Endpoints**: Check BetaNXT API Documentation
+- **Application Issues**: Check this repository's Issues section
 
-Extend the `generate_summary_table()` method to support CSV, XML, or other output formats.
+## 📄 **License**
 
-## Troubleshooting
+This project is proprietary and confidential. All rights reserved.
 
-### Common Issues
+---
 
-1. **Excel File Not Found**: Ensure the Excel file exists and the path is correct
-2. **Certificate Errors**: Verify certificate file paths and permissions
-3. **Connection Errors**: Check network connectivity and API endpoint availability
-4. **Import Errors**: Install all required dependencies using `pip install -r requirements.txt`
-
-### Debug Mode
-
-For detailed debugging, you can modify the configuration to set `verify_ssl: false` for testing with self-signed certificates.
-
-## License
-
-This project is open source and available under the MIT License.
+**Note**: This application is specifically designed for BetaNXT API testing with certificate authentication. Ensure proper authorization before using with production endpoints.
