@@ -1,0 +1,32 @@
+[
+  {
+    "expected_status": 200, 
+    "success": false, 
+    "timestamp": "2025-10-24 06:54:20", 
+    "response_body": "Connection error: <urlopen error [SSL: SSLV3_ALERT_BAD_CERTIFICATE] sslv3 alert bad certificate (_ssl.c:727)>", 
+    "test_name": "Test 1", 
+    "status_match": false, 
+    "status_code": "CONNECTION_ERROR", 
+    "response_time": 299.0
+  }, 
+  {
+    "expected_status": 200, 
+    "success": false, 
+    "timestamp": "2025-10-24 06:54:22", 
+    "response_body": "Connection error: <urlopen error [SSL: SSLV3_ALERT_BAD_CERTIFICATE] sslv3 alert bad certificate (_ssl.c:727)>", 
+    "test_name": "Test 2", 
+    "status_match": false, 
+    "status_code": "CONNECTION_ERROR", 
+    "response_time": 23.0
+  }, 
+  {
+    "expected_status": 200, 
+    "success": false, 
+    "timestamp": "2025-10-24 06:54:24", 
+    "response_body": "Connection error: <urlopen error [SSL: SSLV3_ALERT_BAD_CERTIFICATE] sslv3 alert bad certificate (_ssl.c:727)>", 
+    "test_name": "Test 3", 
+    "status_match": false, 
+    "status_code": "CONNECTION_ERROR", 
+    "response_time": 31.0
+  }
+]

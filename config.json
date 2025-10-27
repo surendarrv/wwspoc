@@ -1,0 +1,33 @@
+{
+    "authentication": {
+        "password_cert": "", 
+        "cert_file": "certificate_proper.pem", 
+        "consumer_id": "internaluse", 
+        "key_file": "private_key_no_password.pem", 
+        "api_key": "your_api_key_here", 
+        "type": "certificate"
+    }, 
+    "api_config": {
+        "headers": {
+            "Consumerid": "internaluse", 
+            "Content-Type": "application/json", 
+            "Firmid": "0002", 
+            "Accept": "application/json"
+        }, 
+        "endpoint": "/v1/ExecutedTrades/CreateExecutedTrade", 
+        "base_url": "https://apigateway.betasys.com", 
+        "timeout": 30, 
+        "method": "POST"
+    }, 
+    "excel_config": {
+        "expected_status_column": "expected_status", 
+        "request_column": "json_request", 
+        "test_name_column": "test_name"
+    }, 
+    "settings": {
+        "max_retries": 3, 
+        "output_format": "table", 
+        "verify_ssl": false, 
+        "request_interval": 2
+    }
+}
