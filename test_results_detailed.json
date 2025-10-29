@@ -1,0 +1,131 @@
+[
+  {
+    "expected_status": 200, 
+    "success": true, 
+    "timestamp": "2025-10-29 09:56:54", 
+    "url": "https://qa-apigateway.betasys.com/v1/ExecutedTrades/CreateExecutedTrade", 
+    "response_body": {
+      "responseHeader": {
+        "externalReferenceId": "67d8e8a6-658e-4272-91c8-356401744228", 
+        "status": "SUCCESS", 
+        "internalReferenceId": "21a3ab6c-5af3-446a-a90e-1545a3cd3930", 
+        "messages": [
+          {
+            "severityLevel": "WARNING", 
+            "code": "6068", 
+            "description": "BOOKS AND RECORDS INFO REQUIRED 6068-SOFT"
+          }, 
+          {
+            "severityLevel": "WARNING", 
+            "code": "6070", 
+            "description": "REP REGISTRATION NOT FOUND"
+          }, 
+          {
+            "severityLevel": "WARNING", 
+            "code": "6838", 
+            "description": "?ACCEPTING REP NOT REGISTERED IN STATE"
+          }
+        ]
+      }, 
+      "createExecutedTradeResponse": {
+        "orderIdentifiers": {
+          "orderNumber": 57327325, 
+          "tradeUniqueId": "2025-10-29-10.56.53.909643", 
+          "branchSequenceNumber": 4
+        }, 
+        "branchCode": "ZY", 
+        "exchangeName": "OverTheCounter"
+      }
+    }, 
+    "test_name": "Test 1", 
+    "status_match": true, 
+    "status_code": 200, 
+    "response_time": 962.0
+  }, 
+  {
+    "expected_status": 200, 
+    "success": true, 
+    "timestamp": "2025-10-29 09:56:56", 
+    "url": "https://qa-apigateway.betasys.com/v1/ExecutedTrades/CreateExecutedTrade", 
+    "response_body": {
+      "responseHeader": {
+        "externalReferenceId": "67d8e8a6-658e-4272-91c8-356401744228", 
+        "status": "SUCCESS", 
+        "internalReferenceId": "b47ad3a8-3f1e-418f-9e2e-1545a3cd3c3a", 
+        "messages": [
+          {
+            "severityLevel": "WARNING", 
+            "code": "6068", 
+            "description": "BOOKS AND RECORDS INFO REQUIRED 6068-SOFT"
+          }, 
+          {
+            "severityLevel": "WARNING", 
+            "code": "6070", 
+            "description": "REP REGISTRATION NOT FOUND"
+          }, 
+          {
+            "severityLevel": "WARNING", 
+            "code": "6838", 
+            "description": "?ACCEPTING REP NOT REGISTERED IN STATE"
+          }
+        ]
+      }, 
+      "createExecutedTradeResponse": {
+        "orderIdentifiers": {
+          "orderNumber": 57327326, 
+          "tradeUniqueId": "2025-10-29-10.56.56.619887", 
+          "branchSequenceNumber": 5
+        }, 
+        "branchCode": "ZY", 
+        "exchangeName": "OverTheCounter"
+      }
+    }, 
+    "test_name": "Test 2", 
+    "status_match": true, 
+    "status_code": 200, 
+    "response_time": 286.0
+  }, 
+  {
+    "expected_status": 200, 
+    "success": true, 
+    "timestamp": "2025-10-29 09:56:59", 
+    "url": "https://qa-apigateway.betasys.com/v1/ExecutedTrades/CreateExecutedTrade", 
+    "response_body": {
+      "responseHeader": {
+        "externalReferenceId": "67d8e8a6-658e-4272-91c8-356401744228", 
+        "status": "SUCCESS", 
+        "internalReferenceId": "6c2f83bc-edad-47e0-ab42-1545a3cd8b0f", 
+        "messages": [
+          {
+            "severityLevel": "WARNING", 
+            "code": "6068", 
+            "description": "BOOKS AND RECORDS INFO REQUIRED 6068-SOFT"
+          }, 
+          {
+            "severityLevel": "WARNING", 
+            "code": "6070", 
+            "description": "REP REGISTRATION NOT FOUND"
+          }, 
+          {
+            "severityLevel": "WARNING", 
+            "code": "6838", 
+            "description": "?ACCEPTING REP NOT REGISTERED IN STATE"
+          }
+        ]
+      }, 
+      "createExecutedTradeResponse": {
+        "orderIdentifiers": {
+          "orderNumber": 57327327, 
+          "tradeUniqueId": "2025-10-29-10.56.59.241313", 
+          "branchSequenceNumber": 6
+        }, 
+        "branchCode": "ZY", 
+        "exchangeName": "OverTheCounter"
+      }
+    }, 
+    "test_name": "Test 3", 
+    "status_match": true, 
+    "status_code": 200, 
+    "response_time": 575.0
+  }
+]

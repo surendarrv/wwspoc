@@ -1,21 +1,19 @@
 {
     "authentication": {
-        "password_cert": "", 
-        "cert_file": "certificate_proper.pem", 
+        "password_cert": "R3f1n1t1v$123", 
+        "cert_file": "certificate_new.pem", 
         "consumer_id": "internaluse", 
-        "key_file": "private_key_no_password.pem", 
-        "api_key": "your_api_key_here", 
+        "key_file": "private_key_no_password_new.pem", 
         "type": "certificate"
     }, 
     "api_config": {
         "headers": {
-            "Consumerid": "internaluse", 
-            "Content-Type": "application/json", 
-            "Firmid": "0002", 
+            "Consumerid": "internaluse",
+            "Content-Type": "application/json",
+            "Firmid": "0002",
             "Accept": "application/json"
         }, 
-        "endpoint": "/v1/ExecutedTrades/CreateExecutedTrade", 
-        "base_url": "https://apigateway.betasys.com", 
+        "base_url": "https://qa-apigateway.betasys.com", 
         "timeout": 30, 
         "method": "POST"
     }, 

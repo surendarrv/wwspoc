@@ -1,0 +1,97 @@
+test_name,json_request,expected_status,description
+Test 1,"{
+   ""requestHeader"" : {
+      ""externalReferenceId"" : ""67d8e8a6-658e-4272-91c8-356401744228"",
+      ""requestor"" : {
+         ""identity"" : ""995572"",
+         ""identityType"" : ""SubId""
+      }
+   },
+   ""createExecutedTradeRequest"" : {
+      ""processingInstruction"" : ""Submit"",
+      ""accountNumber"" : 22848784,
+      ""repCode"" : ""AB01"",
+      ""tradeExecution"" : {
+         ""securityInformation"" : {
+		""securityIdentifier"" : { ""symbol"" : ""FMCC""}
+	    },
+         ""tradeTotals"" : {
+            ""fees"" : {
+                  ""CATFee"" : 10.45
+            }
+         },
+         ""orderAction"" : ""Buy"",
+         ""quantity"" : 25,
+         ""tradePrice"" : ""10"",
+         ""orderType"" : ""Market"",
+         ""orderDiscretion"" : ""DiscretionUsed"",
+         ""accountType"" : ""Cash"",
+         ""offsetAccount"" : 55557,
+         ""exchangeCode"" : ""CIT""
+      }
+   }
+}",200,Test from Excel row 1
+Test 2,"{
+   ""requestHeader"" : {
+      ""externalReferenceId"" : ""67d8e8a6-658e-4272-91c8-356401744228"",
+      ""requestor"" : {
+         ""identity"" : ""995572"",
+         ""identityType"" : ""SubId""
+      }
+   },
+   ""createExecutedTradeRequest"" : {
+      ""processingInstruction"" : ""Submit"",
+      ""accountNumber"" : 22848784,
+      ""repCode"" : ""AB01"",
+      ""tradeExecution"" : {
+         ""securityInformation"" : {
+		""securityIdentifier"" : { ""symbol"" : ""ARM""}
+	    },
+         ""tradeTotals"" : {
+            ""fees"" : {
+                  ""CATFee"" : 10.45
+            }
+         },
+         ""orderAction"" : ""Buy"",
+         ""quantity"" : 15,
+         ""tradePrice"" : ""10"",
+         ""orderType"" : ""Market"",
+         ""orderDiscretion"" : ""DiscretionUsed"",
+         ""accountType"" : ""Cash"",
+         ""offsetAccount"" : 55557,
+         ""exchangeCode"" : ""CIT""
+      }
+   }
+}",200,Test from Excel row 2
+Test 3,"{
+   ""requestHeader"" : {
+      ""externalReferenceId"" : ""67d8e8a6-658e-4272-91c8-356401744228"",
+      ""requestor"" : {
+         ""identity"" : ""995572"",
+         ""identityType"" : ""SubId""
+      }
+   },
+   ""createExecutedTradeRequest"" : {
+      ""processingInstruction"" : ""Submit"",
+      ""accountNumber"" : 22848784,
+      ""repCode"" : ""AB01"",
+      ""tradeExecution"" : {
+         ""securityInformation"" : {
+		""securityIdentifier"" : { ""symbol"" : ""IBM""}
+	    },
+         ""tradeTotals"" : {
+            ""fees"" : {
+                  ""CATFee"" : 10.45
+            }
+         },
+         ""orderAction"" : ""Buy"",
+         ""quantity"" : 9,
+         ""tradePrice"" : ""10"",
+         ""orderType"" : ""Market"",
+         ""orderDiscretion"" : ""DiscretionUsed"",
+         ""accountType"" : ""Cash"",
+         ""offsetAccount"" : 55557,
+         ""exchangeCode"" : ""CIT""
+      }
+   }
+}",200,Test from Excel row 3
