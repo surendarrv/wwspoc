@@ -26,9 +26,10 @@ def load_config():
         # Flatten the config for easier access
         current_config = {
             'base_url': config_data['api_config']['base_url'],
-            'endpoint': '/v1/ExecutedTrades/CreateExecutedTrade',  # Default endpoint
+            'endpoint': config_data['api_config'].get('endpoint', '/v1/ExecutedTrades/CreateExecutedTrade'),
             'consumer_id': config_data['authentication']['consumer_id'],
             'firm_id': config_data['api_config']['headers']['Firmid'],
+            'client_app_id': config_data['api_config']['headers'].get('client-app-id', 'e20e2a1e-384d-4c03-84dc-76d7967fbb5c'),
             'cert_file': config_data['authentication']['cert_file'],
             'key_file': config_data['authentication']['key_file'],
             'password_cert': config_data['authentication']['password_cert']
@@ -71,7 +72,8 @@ def make_api_request(json_request, test_name, config):
             'Content-Type': 'application/json',
             'Accept': 'application/json',
             'Consumerid': config.get('consumer_id', 'internaluse'),
-            'Firmid': config.get('firm_id', '0002')
+            'Firmid': config.get('firm_id', '0002'),
+            'client-app-id': config.get('client_app_id', 'e20e2a1e-384d-4c03-84dc-76d7967fbb5c')
         }
         
         # Prepare request data

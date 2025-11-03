@@ -9,10 +9,12 @@
     "api_config": {
         "headers": {
             "Consumerid": "internaluse",
+            "client-app-id": "e20e2a1e-384d-4c03-84dc-76d7967fbb5c",
             "Content-Type": "application/json",
             "Firmid": "0002",
             "Accept": "application/json"
         }, 
+        "endpoint": "/v1/ExecutedTrades/CreateExecutedTrade", 
         "base_url": "https://qa-apigateway.betasys.com", 
         "timeout": 30, 
         "method": "POST"
